@@ -1,0 +1,20 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# Environment files (secrets). The example file has no secrets and documents the settings.
+.env*
+!.env.example
+
+# Full-size source photos (re-encoded copies live in public/images)
+image-originals/
+
+# Design review screenshots
+screenshots/
+
+# npm is the package manager; keep pnpm files out of the repo
+pnpm-lock.yaml
+pnpm-workspace.yaml

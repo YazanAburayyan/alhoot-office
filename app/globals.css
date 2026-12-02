@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+  }
+  a {
+    @apply text-ink;
+  }
+  a:hover {
+    @apply text-green-600;
+  }
+  :focus-visible {
+    outline: 3px solid #006c35;
+    outline-offset: 2px;
+  }
+  [id] {
+    /* Clears the sticky header when jumping to an anchor. */
+    scroll-margin-top: 88px;
+  }
+}
+
+@layer components {
+  /* Pill buttons: hover only changes colour (no movement, no growing shadow). */
+  .btn {
+    /* Button labels are never heavier than 600. */
+    @apply inline-flex items-center justify-center rounded-full font-semibold no-underline transition-colors duration-150;
+  }
+  .btn-dark {
+    @apply bg-green-900 text-white hover:bg-green-800 hover:text-white;
+  }
+  .btn-mint {
+    @apply bg-mint text-ink hover:bg-mint-hover hover:text-ink;
+  }
+  .btn-light {
+    @apply bg-white text-ink border border-border font-semibold hover:bg-tint hover:text-ink;
+  }
+  .row-hover:hover {
+    background: #f6faf7;
+  }
+  /* On dark backgrounds the focus ring must stay visible. */
+  .on-dark :focus-visible {
+    outline-color: #a8e6bf;
+  }
+}
+
+/* Service cards: lift, green border and soft shadow on hover (real hover pointers only) and when
+   keyboard focus is inside the card. Buttons keep their own hover colours. */
+.service-card {
+  transition:
+    transform 200ms ease-out,
+    border-color 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+.service-card-icon {
+  transition: transform 200ms ease-out;
+}
+@media (hover: hover) {
+  .service-card:hover {
+    transform: translateY(-4px);
+    border-color: #006c35;
+    box-shadow: 0 12px 28px -12px rgba(0, 77, 38, 0.25);
+  }
+  .service-card:hover .service-card-icon {
+    transform: scale(1.08);
+  }
+}
+.service-card:focus-within {
+  transform: translateY(-4px);
+  border-color: #006c35;
+  box-shadow: 0 12px 28px -12px rgba(0, 77, 38, 0.25);
+}
+.service-card:focus-within .service-card-icon {
+  transform: scale(1.08);
+}
+/* Reduced motion: keep the border and shadow change, drop the movement and the scale. */
+@media (prefers-reduced-motion: reduce) {
+  .service-card,
+  .service-card:hover,
+  .service-card:focus-within,
+  .service-card .service-card-icon,
+  .service-card:hover .service-card-icon,
+  .service-card:focus-within .service-card-icon {
+    transform: none;
+  }
+}
+
+/* Horizontal scrollers that are driven by their own controls (e.g. the reviews slider). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Services marquee — duplicated content, shifted by exactly half its width. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+.marquee-track {
+  animation: marquee 35s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
